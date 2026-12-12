@@ -973,6 +973,7 @@ nav a[aria-current="page"] {
 }
 .project-panel > p { white-space: pre-wrap; line-height: 1.45; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
+.project-tags[hidden], .project-links[hidden] { display: none; }
 .project-tags li { border: 1px solid #f4c96b; padding: 0.25rem 0.4rem; }
 .project-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .project-links a { color: #f4c96b; text-decoration: underline; }

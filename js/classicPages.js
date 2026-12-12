@@ -1,4 +1,6 @@
 // Loads shared portfolio content for the classic Home and About pages.
+import { buildMailto } from "./contact.js";
+
 const CONTENT_URL = new URL("../data/content.json", import.meta.url);
 const LEVEL_SEGMENT_COUNT = 5;
 const PLACEHOLDER_CONTACT_MESSAGE = "TODO: Add your email parts to data/content.json to enable contact.";
@@ -30,7 +32,7 @@ function renderHome(main, content) {
   const hero = createElement("section", "home-hero");
   const photoFrame = createElement("div", "profile-frame");
   const photo = createElement("img", "profile-photo");
-  photo.src = profile.photoSrc || "assets/profile.png";
+  photo.src = "assets/profile.png";
   photo.alt = profile.photoAlt || "TODO: Describe the profile photo.";
   photo.width = 192;
   photo.height = 192;
@@ -45,7 +47,7 @@ function renderHome(main, content) {
   );
   const actions = createElement("div", "home-actions");
   actions.append(
-    makeLink("Play the game", "index.html", "portfolio-button portfolio-button-primary"),
+    makeLink("Play the Ocean Explorer game", "game.html", "portfolio-button portfolio-button-primary"),
     makeLink("View projects", "projects.html", "portfolio-button portfolio-button-secondary"),
   );
   copy.append(actions);
@@ -167,15 +169,11 @@ function renderContact(parts) {
   return section;
 }
 
-function buildMailto(parts) {
-  if (!Array.isArray(parts) || parts.length !== 3) return null;
-  if (!parts.every((part) => typeof part === "string" && part.trim() && !part.startsWith("TODO:"))) return null;
-  return `mailto:${parts[0]}@${parts[1]}.${parts[2]}`;
-}
-
 function getLevelSegments(level) {
   if (typeof level !== "string") return 0;
   const normalized = level.toLowerCase();
+  const numericRating = /^(\d+(?:\.\d+)?)\s*\/\s*5$/.exec(normalized);
+  if (numericRating) return Math.max(0, Math.min(5, Math.floor(Number(numericRating[1]))));
   return LEVEL_RATINGS.find(({ pattern }) => pattern.test(normalized))?.segments ?? 0;
 }
 

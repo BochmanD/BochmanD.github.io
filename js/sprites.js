@@ -83,6 +83,20 @@ const spriteMaps = {
     "....OTTTTTTTTO.....", "...OTTTTTTTTTTO....", "..OTTTTTTTTTTTTO...",
     ".OOOOOOOOOOOOOOOOO.", ".....OOOOOOO........",
   ],
+  lighthouseBase: [
+    "......OOOOOO......", ".....OFFFFFFO.....", "....OFFFFFFFFO....",
+    "...OFFFFFFFFFFO...", "..OFFFFFFFFFFFFO..", ".OOOOOOOOOOOOOOOO.",
+    ".OTTTTTTTTTTTTTO.", ".OTTTTTTTTTTTTTO.", ".OTTTTTOOOOTTTTTO.",
+    ".OTTTTTRRRRTTTTTO.", ".OTTTTTRRRRTTTTTO.", ".OTTTTTRRRRTTTTTO.",
+    ".OTTTTTRRRRTTTTTO.", ".OTTTTTRRRRTTTTTO.", ".OTTTTTRRRRTTTTTO.",
+    ".OTTTTTOOOOTTTTTO.", ".OTTTTTTTTTTTTTO.", ".OTTTTTTTTTTTTTO.",
+    ".OOOOOOOOOOOOOOOO.", "FFFFFFFFFFFFFFFFFF",
+  ],
+  islandMailbox: [
+    "....OOOOOOO..", "...OYYYYYO..", "..OCCCCCCO..", "..OCCaCCCO..",
+    "..OCCCCCCO..", "...OOOOOO...", ".....OO.....", ".....OO.....",
+    ".....OO.....", "....OOOO....",
+  ],
   chessNpc: [
     "......HHHH......", ".....HHHHHH.....", ".....OHssHO.....",
     ".....OssGGO.....", "......OOOO......", "....OORRRROO....",

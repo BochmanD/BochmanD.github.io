@@ -33,6 +33,7 @@ let ships = null;
 let puzzleHost = null;
 let trenchLure = null;
 let chessNpc = null;
+let islandSpots = null;
 
 try {
   const { createInfoCard } = await import("./infoCard.js");
@@ -128,6 +129,12 @@ if (content && infoCard) {
   } catch (error) {
     console.error("Chess NPC initialization failed; island dialogue is disabled.", error);
   }
+  try {
+    const { createIslandSpots } = await import("./islandSpots.js");
+    islandSpots = createIslandSpots(content, infoCard);
+  } catch (error) {
+    console.error("Island contact spot initialization failed; lighthouse and mailbox are disabled.", error);
+  }
 }
 const camera = createCamera(WORLD_WIDTH, WORLD_HEIGHT, VIEW_WIDTH, VIEW_HEIGHT);
 const relaxedButton = document.querySelector("#relaxed-mode");
@@ -156,7 +163,8 @@ window.addEventListener("keydown", (event) => {
   }
   if (event.key.toLowerCase() === "b" && !infoCard?.isOpen()) return;
   if (!isOverlayOpen() && ["e", "E", "Enter"].includes(event.key)) {
-    if (chessNpc?.openNearby(player) || trenchLure?.openNearby(player) || ships?.openNearby(player)
+    if (islandSpots?.openNearby(player) || chessNpc?.openNearby(player)
+      || trenchLure?.openNearby(player) || ships?.openNearby(player)
       || chests?.openNearby(player) || infoSpots?.openNearby(player)) event.preventDefault();
   }
 });
@@ -166,7 +174,8 @@ canvas.addEventListener("pointerdown", (event) => {
   if (!bounds.width || !bounds.height) return;
   const worldX = (event.clientX - bounds.left) * VIEW_WIDTH / bounds.width + camera.x;
   const worldY = (event.clientY - bounds.top) * VIEW_HEIGHT / bounds.height + camera.y;
-  if (chessNpc?.openAt(worldX, worldY) || trenchLure?.openAt(worldX, worldY) || ships?.openAt(worldX, worldY)
+  if (islandSpots?.openAt(worldX, worldY) || chessNpc?.openAt(worldX, worldY)
+    || trenchLure?.openAt(worldX, worldY) || ships?.openAt(worldX, worldY)
     || chests?.openAt(worldX, worldY) || infoSpots?.openAt(worldX, worldY)) event.preventDefault();
 });
 
@@ -211,6 +220,7 @@ function frame(timestamp) {
   ships?.draw(context, player);
   trenchLure?.draw(context, player, elapsed);
   chessNpc?.draw(context, player);
+  islandSpots?.draw(context, player);
   drawPlayer(context, player, elapsed);
   context.restore();
   drawHud(

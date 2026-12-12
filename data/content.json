@@ -1,66 +1,66 @@
 {
-  "name": "TODO: name",
-  "title": "TODO: title",
+  "name": "Davud Ganjaliyev",
+  "title": "The one Who conquers",
   "profile": {
-    "photoSrc": "assets/profile.png",
-    "photoAlt": "TODO: Describe the profile photo.",
-    "summary": "TODO: Write a short summary about yourself."
+    "photoSrc": "assets/Pfp-Kirito.jpg",
+    "photoAlt": "This is not me it is Kirito(ofc i am not sharing my photo publicly)",
+    "summary": "It is I, Davud Ganjaliyev, a student at ADA University studying Computer Science. I am a dedicated student who once locked in gets everything he wants."
   },
   "about": {
-    "background": "TODO: Write a short background introduction.",
-    "qualifications": ["TODO: Add a qualification or course."],
-    "activities": ["TODO: Add an activity or community involvement."]
+    "background": "I am a student at the ADA University and I am studying Computer Science.",
+    "qualifications": ["I am qualified to be a good chess player and i am a decent programmer."],
+    "activities": ["I love participating in chess events and love to code in my free time."]
   },
-  "contactEmailParts": ["TODO: email username", "TODO: email domain", "TODO: email suffix"],
-  "interests": ["TODO: interest"],
+  "contactEmailParts": ["kiritothehustler", "gmail", "com"],
+  "interests": ["My interests include coding, chess, and collecting notebooks."],
   "projects": [
-    { "id": "project-1", "title": "Project 1", "shortDescription": "TODO: short project summary", "description": "TODO: project description", "tags": ["TODO: tag"], "links": [{"label":"TODO: link label","url":"TODO: https://example.com"}], "screenshots": [{"src":"../assets/projects/project-1-main.png","alt":"TODO: Project 1 screenshot"},{"src":"../assets/projects/project-1-detail.png","alt":"TODO: Project 1 detail screenshot"}] },
-    { "id": "project-2", "title": "Project 2 \"Hour of Code\"", "shortDescription": "TODO: short project summary", "description": "TODO: Hour of Code project description", "tags": ["TODO: tag"], "links": [{"label":"TODO: link label","url":"TODO: https://example.com"}], "screenshots": [{"src":"../assets/projects/project-2-main.png","alt":"TODO: Hour of Code screenshot"},{"src":"../assets/projects/project-2-detail.png","alt":"TODO: Hour of Code detail screenshot"}] },
-    { "id": "project-3", "title": "Project 3 \"Robotics\"", "shortDescription": "TODO: short project summary", "description": "TODO: Robotics project description", "tags": ["TODO: tag"], "links": [{"label":"TODO: link label","url":"TODO: https://example.com"}], "screenshots": [{"src":"../assets/projects/project-3-main.png","alt":"TODO: Robotics screenshot"},{"src":"../assets/projects/project-3-detail.png","alt":"TODO: Robotics detail screenshot"}] }
+    { "id": "project-1", "title": "Project 1", "shortDescription": "In this project we are building gates(and,or,not,xor)", "description": "We are using wires, resistors, transistors, leds, power source, and breadboard to build gates such as AND, OR, NOT, and XOR.", "tags": ["Gates"], "screenshots": [{"src":"../assets/projects/project-1-main.png","alt":"TODO: Project 1 screenshot"},{"src":"../assets/projects/project-1-detail.png","alt":"TODO: Project 1 detail screenshot"}] },
+    { "id": "project-2", "title": "Project 2 \"Hour of Code\"", "shortDescription": "Teaching kids to code", "description": "Unfortunately we failed to find a school as a result we could not proceed with the project.", "tags": ["Failed"], "screenshots": [{"src":"../assets/projects/project-2-main.png","alt":"TODO: Hour of Code screenshot"},{"src":"../assets/projects/project-2-detail.png","alt":"TODO: Hour of Code detail screenshot"}] },
+    { "id": "project-3", "title": "Project 3 \"Robotics\"", "shortDescription": "TODO: short project summary", "description": "TODO: Robotics project description", "tags": ["Robotics"], "screenshots": [{"src":"../assets/projects/project-3-main.png","alt":"TODO: Robotics screenshot"},{"src":"../assets/projects/project-3-detail.png","alt":"TODO: Robotics detail screenshot"}] }
   ],
   "trench": {
-    "anglerfishIntro": "TODO: A friendly anglerfish is keeping this GitHub project company.",
+    "anglerfishIntro": "A friendly anglerfish is keeping this GitHub project company.",
     "githubRepoUrl": "https://github.com/BochmanD/Project4"
   },
   "island": {
-    "npcName": "TODO: Island chess player",
+    "npcName": "Kirito the Husstler",
     "dialogueLines": [
-      "TODO: Add a friendly greeting.",
-      "TODO: Add a short chess challenge line."
+      "Greeting adventurer! I am Kirito the Husstler, and I have a challenge for you.",
+      "If you can beat me, your adventure was not in vain. Even if you loose, The journay is what matters!"
     ],
-    "congratulationLine": "TODO: Add a congratulation line for winning the chess game."
+    "congratulationLine": "Congratulations! You have proven yourself a worthy opponent. and I HATE CHESS(do you get the reference?)"
   },
   "reefLanguages": [
-    { "name": "TODO: language", "level": "TODO: level", "blurb": "TODO: short note" },
-    { "name": "TODO: language", "level": "TODO: level", "blurb": "TODO: short note" },
-    { "name": "TODO: language", "level": "TODO: level", "blurb": "TODO: short note" },
-    { "name": "TODO: language", "level": "TODO: level", "blurb": "TODO: short note" }
+    { "name": "Python", "level": "4/5", "blurb": "First langauge i learned" },
+    { "name": "C#", "level": "4.5/5", "blurb": "Second language i learned and deeper" },
+    { "name": "Java", "level": "3/5", "blurb": "The thrid langauge i am learning" },
+    { "name": "C++", "level": "1/5", "blurb": "I started to learn it for RFO but stopped mid run." }
   ],
   "kelpHobbies": [
-    { "name": "TODO: hobby", "blurb": "TODO: short note" },
-    { "name": "TODO: hobby", "blurb": "TODO: short note" },
-    { "name": "TODO: hobby", "blurb": "TODO: short note" },
-    { "name": "TODO: hobby", "blurb": "TODO: short note" }
+    { "name": "Coding", "blurb": "I enjoy coding in general whether for fun or for projects." },
+    { "name": "Chess", "blurb": "I enjoy playing chess in my spare time." },
+    { "name": "Collecting notebooks", "blurb": "I love having a lot of empty notebooks.(Niche)" },
+    { "name": "Planning", "blurb": "I usually create perfect plans but fail to execute them." }
   ],
   "twilightMilestones": [
-    { "year": "TODO: year", "title": "TODO: milestone", "blurb": "TODO: short note" },
-    { "year": "TODO: year", "title": "TODO: milestone", "blurb": "TODO: short note" },
-    { "year": "TODO: year", "title": "TODO: milestone", "blurb": "TODO: short note" },
-    { "year": "TODO: year", "title": "TODO: milestone", "blurb": "TODO: short note" }
+    { "year": "2020", "title": "i survived Covid", "blurb": "I made it through the storm." },
+    { "year": "2023", "title": "Learning to Code", "blurb": "I was fascinated by the power of code." },
+    { "year": "2024", "title": "Entering ADA School", "blurb": "First step towards my dreams!" },
+    { "year": "2026", "title": "Entering ADA University", "blurb": "We made it!" }
   ],
   "turtleGuide": [
-    { "title": "TODO: guide title", "blurb": "TODO: short note" }
-  ],
-  "funFacts": [
-    { "id": "fact-beach", "rarity": "common", "text": "TODO: short beach fact" },
-    { "id": "fact-reef", "rarity": "common", "text": "TODO: short reef fact" },
-    { "id": "fact-kelp", "rarity": "common", "text": "TODO: short kelp fact" },
-    { "id": "fact-night", "rarity": "common", "text": "TODO: short night fact" },
-    { "id": "fact-sand", "rarity": "common", "text": "TODO: short sand fact" },
-    { "id": "fact-trench", "rarity": "common", "text": "TODO: short trench fact" },
-    { "id": "fact-corals", "rarity": "rare", "text": "TODO: short coral fact" },
-    { "id": "fact-current", "rarity": "rare", "text": "TODO: short current fact" },
-    { "id": "fact-glow", "rarity": "rare", "text": "TODO: short glow fact" },
-    { "id": "fact-legendary", "rarity": "legendary", "text": "TODO: short deep-sea fact" }
-  ]
+  { "title": "Welcome, swimmer!", "blurb": "I've drifted these waters for years. Swim right, explore every zone, and open the chests you find. Look for glowing things, they usually mean something." }
+],
+"funFacts": [
+  { "id": "fact-beach", "rarity": "common", "text": "Some of the white sand on tropical beaches is parrotfish poop. They grind up coral and pass it out as fine sand." },
+  { "id": "fact-reef", "rarity": "common", "text": "Coral reefs cover less than 1% of the ocean floor, yet about a quarter of all marine species live on or near them." },
+  { "id": "fact-kelp", "rarity": "common", "text": "Giant kelp can grow up to 60 cm in a single day, making it one of the fastest-growing organisms on Earth." },
+  { "id": "fact-night", "rarity": "common", "text": "Every night, huge numbers of twilight-zone animals swim up to feed near the surface, then sink back down at dawn. It's the biggest migration on Earth." },
+  { "id": "fact-sand", "rarity": "common", "text": "Flounders can change their color and pattern to match the seabed, and both their eyes end up on one side of the head." },
+  { "id": "fact-trench", "rarity": "common", "text": "At the bottom of the Mariana Trench, the water pressure is more than 1,000 times what you feel at the surface." },
+  { "id": "fact-corals", "rarity": "rare", "text": "Corals are animals, not plants. Each one is a tiny polyp, and the algae living inside them give them food and most of their color." },
+  { "id": "fact-current", "rarity": "rare", "text": "Young loggerhead turtles can ride ocean currents for years, crossing whole oceans, before they settle near coasts." },
+  { "id": "fact-glow", "rarity": "rare", "text": "Most animals in the open deep ocean, by some estimates about three quarters, can make their own light." },
+  { "id": "fact-legendary", "rarity": "legendary", "text": "In many anglerfish species, only the female has the glowing lure. The tiny males fuse onto her body and live as part of her." }
+]
 }

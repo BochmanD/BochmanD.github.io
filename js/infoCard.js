@@ -73,11 +73,14 @@ export function createInfoCard({ onOpen = () => {}, onClose = () => {} } = {}) {
       button.className = "info-card-choice";
       button.type = "button";
       button.textContent = label ?? "Continue";
-      button.addEventListener("click", () => onClick?.());
+      button.addEventListener("click", () => {
+        const message = onClick?.();
+        if (typeof message === "string") body.textContent = message;
+      });
       return button;
     }));
     actionButtons.hidden = buttons.length === 0;
-    closeButton.hidden = buttons.length > 0;
+    closeButton.hidden = buttons.length > 0 && entry.showCloseButton !== true;
     const meta = entry.label ?? (entry.level ? `Level: ${entry.level}` : "");
     level.textContent = meta;
     level.hidden = !meta;

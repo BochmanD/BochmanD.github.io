@@ -18,6 +18,8 @@ export const ISLAND_FEATURES = Object.freeze({
   npcX: 3040,
   tableX: 3100,
   lighthouseX: 3150,
+  lighthouseDoorX: 3150,
+  mailboxX: 3120,
   grassXs: [2868, 2940, 3120],
 });
 const TRENCH_FEATURES = [

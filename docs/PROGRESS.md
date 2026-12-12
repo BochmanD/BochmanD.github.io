@@ -10,7 +10,9 @@ chess NPC, a chess.js board, and a local minimax opponent.
 
 ## Current Structure
 
-- `index.html` - game page, top navigation, canvas, Relaxed mode toggle, footer.
+- `index.html` - classic Home page with data-driven profile content.
+- `game.html` - game canvas and startup entry point.
+- `js/layout.js` - shared page navigation and accessible GitHub-icon footer.
 - `css/style.css` - responsive page layout, integer-scaled canvas presentation,
   navigation, and placeholder-page styling.
 - `js/main.js` - entry point, 60 Hz fixed-timestep loop, rendering, and system
@@ -21,7 +23,9 @@ chess NPC, a chess.js board, and a local minimax opponent.
   collisions, and character draw selection.
 - `js/camera.js` - smooth, rounded, clamped camera tracking.
 - `js/classicProjects.js` - data-driven project cards and screenshot lightbox.
-- `js/chessNpc.js` - island NPC dialogue, interaction prompt, and toast.
+- `js/chessNpc.js` - island chess NPC dialogue, interaction prompt, and toast.
+- `js/islandSpots.js` - interactive lighthouse and mailbox contact spots.
+- `js/contact.js` - shared click-time obfuscated mailto URL helper.
 - `js/chess/chessHost.js`, `js/chess/chessBoard.js`, and
   `js/chess/chessBot.js` - lazy chess overlay, board, and opponent.
 - `js/input.js` - keyboard input with a touch hook left for later.
@@ -33,8 +37,8 @@ chess NPC, a chess.js board, and a local minimax opponent.
 - `js/sprites.js` - offscreen sprite maps and pre-rendered/animated character/art
   helpers.
 - `data/content.json` - placeholder personal portfolio content.
-- `about.html`, `classic.html`, and `projects.html` - data-driven classic
-  portfolio pages.
+- `about.html` and `projects.html` - data-driven classic portfolio pages;
+  `classic.html` redirects to the canonical Home page at `index.html`.
 - `assets/` - profile/project placeholders and the local vendored chess.js ESM.
 - `README.md` - controls, mechanics, and local/Pages run instructions.
 
@@ -88,7 +92,7 @@ space.
 
 ## Known Issues / Unfinished
 
-- Island scenery, NPC dialogue, and the chess bot are implemented.
+- Island scenery, NPC dialogue, chess bot, and contact spots are implemented.
 - Personal text remains TODO placeholders.
 - No automated test suite or browser E2E setup exists; validate in Live Server
   and at GitHub Pages dimensions.
@@ -287,3 +291,48 @@ No additional feature is queued.
 - Files changed: `js/chess/chessBot.js`, `js/chess/chessHost.js`,
   `js/chess/chessBoard.js`, `js/chessNpc.js`, `js/main.js`, `js/badges.js`,
   `data/content.json`, `css/style.css`, `README.md`, and `docs/PROGRESS.md`.
+
+## Island Lighthouse and Mailbox Contact Spots
+
+- Added a reachable lighthouse base and door at the island's far-right path,
+  plus a pixel mailbox beside the chess table. Both spots use ground-height
+  placement and the existing proximity, keyboard, and click interaction pattern.
+- The lighthouse card reads `site.repoUrl` for its secure new-tab GitHub link;
+  both cards include an Email me button. `contact.lighthouseIntro` and
+  `contact.mailboxMessage` supply the card copy, and email URLs are assembled
+  from `contactEmailParts` only when clicked.
+- Moved the existing mailto builder into a shared helper used by classic pages
+  and the island cards. The shared info card keeps its visible Close button for
+  these contact actions. Initialization is guarded in `main.js`.
+- Documented the `site` and `contact` content fields in README.
+- Files changed: `js/world.js`, `js/sprites.js`, `js/contact.js`,
+  `js/classicPages.js`, `js/islandSpots.js`, `js/infoCard.js`, `js/main.js`,
+  `data/content.json`, `README.md`, and `docs/PROGRESS.md`.
+
+## Project Link Cleanup and Language Bars
+
+- Removed placeholder link entries from all project records. Both classic
+  project cards and the game project panel now omit absent, empty, and `TODO:`
+  links, while still rendering valid links added later. Empty and `TODO:` tags
+  are also hidden.
+- Adjusted the About language meter parser to fill numeric `/5` ratings using
+  their whole-number segment count, while preserving the user's displayed
+  level text.
+- Updated the project content schema notes in README.
+- Files changed: `data/content.json`, `js/classicProjects.js`,
+  `js/projectPanel.js`, `js/classicPages.js`, `css/style.css`, `README.md`,
+  and `docs/PROGRESS.md`.
+
+## Classic Home Entry and Shared Layout
+
+- Moved the game document to `game.html` and made `index.html` the classic Home
+  page, using `assets/profile.png`, the shared profile summary, and a direct
+  game button. `classic.html` remains as a redirect to the canonical Home page.
+- Added `js/layout.js` as the single source for the Home, About, Projects, and
+  Play Game navigation and the bottom-right GitHub icon link. It sets the
+  current-page marker and includes the Relaxed mode toggle only on the game.
+- Updated classic page and project-page game links plus the README run
+  instructions. The game navigation stays above the canvas, clear of the HUD.
+- Files changed: `index.html`, `game.html`, `classic.html`, `about.html`,
+  `projects.html`, `js/layout.js`, `js/classicPages.js`,
+  `js/classicProjects.js`, `README.md`, and `docs/PROGRESS.md`.

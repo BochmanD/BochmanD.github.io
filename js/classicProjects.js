@@ -26,7 +26,7 @@ function renderProjects(main, projects) {
     createElement("p", "portfolio-eyebrow", "PORTFOLIO / SELECTED WORK"),
     createElement("h1", "", "Projects"),
     createElement("p", "projects-intro", INTRO_TEXT),
-    makeLink(GAME_LINK_TEXT, "index.html", "portfolio-button portfolio-button-primary"),
+    makeLink(GAME_LINK_TEXT, "game.html", "portfolio-button portfolio-button-primary"),
   );
 
   const grid = createElement("div", "projects-grid");
@@ -57,7 +57,9 @@ function createProjectCard(project, openScreenshot) {
 }
 
 function appendTags(card, tags) {
-  const entries = Array.isArray(tags) ? tags : [];
+  const entries = Array.isArray(tags)
+    ? tags.filter((tag) => typeof tag === "string" && tag.trim() && !tag.trim().startsWith("TODO:"))
+    : [];
   if (entries.length === 0) return;
   const list = createElement("ul", "classic-project-tags");
   entries.forEach((tag) => list.append(createElement("li", "", tag)));
@@ -65,23 +67,28 @@ function appendTags(card, tags) {
 }
 
 function appendLinks(card, links) {
-  const entries = Array.isArray(links) ? links : [];
+  const entries = getRenderableLinks(links);
   if (entries.length === 0) return;
   const list = createElement("div", "classic-project-links");
   entries.forEach((entry) => list.append(createProjectLink(entry)));
   card.append(list);
 }
 
+function getRenderableLinks(links) {
+  if (!Array.isArray(links)) return [];
+  return links.map((entry) => {
+    const label = typeof entry?.label === "string" ? entry.label.trim() : "";
+    const url = typeof entry?.url === "string" ? entry.url.trim() : "";
+    const protocol = /^([a-z][a-z0-9+.-]*):/i.exec(url)?.[1]?.toLowerCase();
+    if (!label || label.startsWith("TODO:") || !url || url === "#" || url.startsWith("TODO:")) return null;
+    if (protocol && protocol !== "http" && protocol !== "https") return null;
+    return { label, url };
+  }).filter(Boolean);
+}
+
 function createProjectLink(entry) {
-  const label = entry?.label || "Project link";
-  const url = typeof entry?.url === "string" ? entry.url.trim() : "";
-  if (!url || url.startsWith("TODO:") || /^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:\/\//i.test(url)) {
-    const placeholder = createElement("span", "portfolio-button portfolio-button-secondary is-disabled", label);
-    placeholder.setAttribute("aria-disabled", "true");
-    return placeholder;
-  }
-  const link = makeLink(label, url, "portfolio-button portfolio-button-secondary");
-  if (/^https?:\/\//i.test(url)) {
+  const link = makeLink(entry.label, entry.url, "portfolio-button portfolio-button-secondary");
+  if (/^(https?:)?\/\//i.test(entry.url)) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }

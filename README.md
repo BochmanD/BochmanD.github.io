@@ -32,14 +32,16 @@ modules.
 ## Run locally
 
 Open the project folder in VS Code, install the **Live Server** extension if
-needed, then right-click `index.html` and choose **Open with Live Server**.
-ES modules require a local web server; opening the file directly may not work.
+needed, then right-click `index.html` and choose **Open with Live Server** for
+the classic Home page. Open `game.html` to play Ocean Explorer. ES modules
+require a local web server; opening the file directly may not work.
 
 The site can also be deployed directly to GitHub Pages from this repository.
 All page and module references use relative paths.
 
-Edit `data/content.json` to add portfolio text. The Projects page footer still
-has a placeholder GitHub URL.
+Edit `data/content.json` to add portfolio text. `js/layout.js` builds the shared
+Home, About, Projects, and Play Game navigation and the accessible GitHub-icon
+footer used by every page.
 
 ## `data/content.json` schema
 
@@ -49,8 +51,13 @@ has a placeholder GitHub URL.
 - `contactEmailParts`: three strings in order—username, domain, and suffix.
   The email link joins them into a `mailto:` URL only after the visitor clicks;
   do not add a plain email address.
+- `site`: an object with `repoUrl`, used by the island lighthouse's GitHub
+  button.
+- `contact`: an object with `lighthouseIntro` and `mailboxMessage` for the two
+  island contact cards. Their Email me buttons use the existing
+  `contactEmailParts` fields and assemble the `mailto:` link only on click.
 - `interests`: an array of interest strings.
-- `projects`: an array of objects with `id`, `title`, `shortDescription`, `description`, `tags`, `links`, and `screenshots` (`src` and `alt`).
+- `projects`: an array of objects with `id`, `title`, `shortDescription`, `description`, optional `tags`, optional `links`, and `screenshots` (`src` and `alt`). Both project renderers omit empty or `TODO:` tags and links; a link is shown only when it has a usable label and URL. Projects without links render no link placeholder.
 - `reefLanguages`: four objects with `name`, `level`, and `blurb`.
   Recognized levels fill one to five segments; the exact level text is always
   shown beside the bar.

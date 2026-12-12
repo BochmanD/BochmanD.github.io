@@ -61,8 +61,12 @@ export function createProjectPanel({ onOpen = () => {}, onClose = () => {} } = {
     current = project; index = 0;
     title.textContent = project.title || "Project";
     description.textContent = `${project.shortDescription || ""}\n\n${project.description || ""}`;
-    tags.replaceChildren(...(project.tags || []).map((tag) => { const li = document.createElement("li"); li.textContent = tag; return li; }));
-    links.replaceChildren(...(project.links || []).map((link) => { const a = document.createElement("a"); a.textContent = link.label; a.href = link.url.startsWith("TODO:") ? "#" : link.url; if (a.href !== "#") { a.target = "_blank"; a.rel = "noopener noreferrer"; } return a; }));
+    const tagEntries = getRenderableTags(project.tags);
+    tags.replaceChildren(...tagEntries.map((tag) => { const li = document.createElement("li"); li.textContent = tag; return li; }));
+    tags.hidden = tagEntries.length === 0;
+    const linkEntries = getRenderableLinks(project.links);
+    links.replaceChildren(...linkEntries.map(createProjectLink));
+    links.hidden = linkEntries.length === 0;
     renderImage(); overlay.hidden = false; onOpen(); close.focus();
   }
   function move(direction) { if (!current?.screenshots?.length) return; index = (index + direction + current.screenshots.length) % current.screenshots.length; renderImage(); }
@@ -76,4 +80,33 @@ export function createProjectPanel({ onOpen = () => {}, onClose = () => {} } = {
     if (event.key === "ArrowRight") move(1);
   });
   return { open, close: closePanel, isOpen: () => !overlay.hidden };
+}
+
+function getRenderableTags(tags) {
+  return Array.isArray(tags)
+    ? tags.filter((tag) => typeof tag === "string" && tag.trim() && !tag.trim().startsWith("TODO:"))
+    : [];
+}
+
+function getRenderableLinks(links) {
+  if (!Array.isArray(links)) return [];
+  return links.map((entry) => {
+    const label = typeof entry?.label === "string" ? entry.label.trim() : "";
+    const url = typeof entry?.url === "string" ? entry.url.trim() : "";
+    const protocol = /^([a-z][a-z0-9+.-]*):/i.exec(url)?.[1]?.toLowerCase();
+    if (!label || label.startsWith("TODO:") || !url || url === "#" || url.startsWith("TODO:")) return null;
+    if (protocol && protocol !== "http" && protocol !== "https") return null;
+    return { label, url };
+  }).filter(Boolean);
+}
+
+function createProjectLink(entry) {
+  const link = document.createElement("a");
+  link.textContent = entry.label;
+  link.href = entry.url;
+  if (/^(https?:)?\/\//i.test(entry.url)) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return link;
 }
