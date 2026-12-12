@@ -122,6 +122,8 @@ if (content && infoCard) {
     chessNpc = createChessNpc(content.island, infoCard, {
       onChessOpen: () => input.setBlocked(true),
       onChessClose: () => input.setBlocked(false),
+      onChampionWin: () => badges?.awardBadge("champion"),
+      hasChessWon: () => badges?.getEarnedIds().includes("champion") ?? false,
     });
   } catch (error) {
     console.error("Chess NPC initialization failed; island dialogue is disabled.", error);

@@ -14,6 +14,8 @@ const FALLBACK_DIALOGUE = ["TODO: A friendly chess challenge awaits."];
 export function createChessNpc(islandContent, infoCard, {
   onChessOpen = () => {},
   onChessClose = () => {},
+  onChampionWin = () => {},
+  hasChessWon = () => false,
 } = {}) {
   if (!infoCard) throw new Error("The chess NPC needs the shared info card.");
   const host = document.querySelector(".game-shell");
@@ -54,9 +56,14 @@ export function createChessNpc(islandContent, infoCard, {
   }
 
   function openCard() {
-    const lines = Array.isArray(islandContent?.dialogueLines)
-      ? islandContent.dialogueLines.filter((line) => typeof line === "string")
-      : FALLBACK_DIALOGUE;
+    const congratulation = hasChessWon() && typeof islandContent?.congratulationLine === "string"
+      ? islandContent.congratulationLine
+      : null;
+    const lines = congratulation
+      ? [congratulation]
+      : Array.isArray(islandContent?.dialogueLines)
+        ? islandContent.dialogueLines.filter((line) => typeof line === "string")
+        : FALLBACK_DIALOGUE;
     infoCard.open({
       title: typeof islandContent?.npcName === "string" ? islandContent.npcName : FALLBACK_NAME,
       blurb: lines.join("\n\n"),
@@ -78,6 +85,7 @@ export function createChessNpc(islandContent, infoCard, {
       chessHost ??= chessHostModule.createChessHost({
         onOpen: onChessOpen,
         onClose: onChessClose,
+        onChampionWin,
       });
       chessHost.open();
     } catch (error) {

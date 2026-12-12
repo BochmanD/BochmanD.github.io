@@ -24,9 +24,10 @@ modules.
   Open the badge panel with **B** or its HUD button; **Esc** closes panels.
 - Info cards, project panels, puzzles, the chess board, and the badge panel pause
   movement and oxygen; badge toasts do not.
-- The island chess table opens a two-player test board; both sides are human.
-  Select pieces and destinations by click/tap or arrow keys plus Enter/Space.
-  Chess rules are provided by the locally vendored chess.js module.
+- The island chess table opens a game against a bot. Choose Easy or Normal;
+  you play White and the bot plays Black. Select pieces and destinations by
+  click/tap or arrow keys plus Enter/Space. Chess rules are provided by the
+  locally vendored chess.js module.
 
 ## Run locally
 
@@ -60,9 +61,9 @@ has a placeholder GitHub URL.
   `legendary`), and `text`; each chest references one fact by its id.
 - `trench`: an object with `anglerfishIntro` (the short card text) and
   `githubRepoUrl` (the HTTPS repository URL opened by the anglerfish card).
-- `island`: an object with `npcName` and `dialogueLines` for the island's
-  chess NPC's name and dialogue. The Play chess choice opens the local two-
-  player chess board; there is no computer opponent.
+- `island`: an object with `npcName`, `dialogueLines`, and
+  `congratulationLine`. The NPC shows the congratulation line after a checkmate
+  win. All three text fields use `TODO:` placeholders until personalized.
 - The About page reuses `reefLanguages`, `kelpHobbies`, and
   `twilightMilestones` for language levels, hobbies, and the milestone timeline.
 - The Projects page renders each `projects` entry as a card; screenshot paths
@@ -82,7 +83,8 @@ works without a build step or CDN. Its BSD-2-Clause license is in
 Edit the `BADGES` array in `js/badges.js`. Each definition has `id`, `name`,
 `description`, `hint`, and `howEarned`; set `earnable: false` for future badges
 that should remain locked. Earned badge ids are saved separately from other
-progress.
+progress. The Champion badge is awarded for a human checkmate win and is saved
+as the `champion` id in the existing `ocean-explorer-earned-badges` storage.
 
 
 Project screenshot placeholders (replace these files, keeping filenames or updating `data/content.json`):

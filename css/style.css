@@ -354,7 +354,7 @@ nav a[aria-current="page"] {
 
 .badge-toast {
   position: absolute;
-  z-index: 4;
+  z-index: 7;
   top: 3.3rem;
   right: 0.75rem;
   max-width: min(20rem, calc(100% - 1.5rem));
@@ -427,6 +427,35 @@ nav a[aria-current="page"] {
   margin: 0.75rem 0;
   color: #f4c96b;
   font-size: 0.9rem;
+}
+
+.chess-start-screen {
+  padding: 0.8rem;
+  border: 1px solid #486275;
+  background: #071d31;
+}
+
+.chess-start-screen[hidden],
+.chess-host-content[hidden] {
+  display: none;
+}
+
+.chess-start-screen h3 {
+  margin: 0;
+  color: #f4c96b;
+  font-size: 0.9rem;
+}
+
+.chess-start-screen p {
+  margin: 0.45rem 0 0.75rem;
+  color: #c3d2db;
+  font-size: 0.8rem;
+}
+
+.chess-difficulty-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .chess-host-content {

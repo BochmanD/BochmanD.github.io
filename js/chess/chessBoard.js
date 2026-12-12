@@ -41,6 +41,7 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
   let cursor = { row: 6, column: 4 };
   let pendingPromotion = [];
   let lastMove = null;
+  let inputEnabled = true;
 
   function focus() {
     canvas.focus();
@@ -111,7 +112,7 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
   }
 
   function selectOrMove(row, column) {
-    if (game.isGameOver()) return;
+    if (!inputEnabled || game.isGameOver()) return;
     const square = squareAt(row, column);
     if (selectedSquare) {
       const candidates = legalTargets.filter((move) => move.to === square);
@@ -135,16 +136,19 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
   function applyMove(move) {
     try {
       const played = game.move({ from: move.from, to: move.to, promotion: move.promotion });
+      if (!played) return false;
       lastMove = { from: played.from, to: played.to };
       cursor = squarePosition(played.to);
       clearSelection();
       hidePromotion();
       render();
       publishState();
+      return true;
     } catch (error) {
       console.error("Chess.js rejected a displayed legal move.", error);
       clearSelection();
       render();
+      return false;
     }
   }
 
@@ -172,6 +176,7 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
   }
 
   function handlePointer(event) {
+    if (!inputEnabled) return;
     event.preventDefault();
     focus();
     const bounds = canvas.getBoundingClientRect();
@@ -184,6 +189,7 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
   }
 
   function handleKeyboard(event) {
+    if (!inputEnabled) return;
     const directions = {
       ArrowUp: [-1, 0], ArrowDown: [1, 0],
       ArrowLeft: [0, -1], ArrowRight: [0, 1],
@@ -215,6 +221,14 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
 
   function publishState() {
     const isOver = game.isGameOver();
+    const resultType = game.isCheckmate()
+      ? "checkmate"
+      : game.isStalemate()
+        ? "stalemate"
+        : game.isDraw() ? "draw" : null;
+    const winner = resultType === "checkmate"
+      ? game.turn() === "w" ? "b" : "w"
+      : null;
     let statusText = `${colorName(game.turn())} to move.`;
     if (game.isCheckmate()) statusText = `Checkmate. ${colorName(game.turn() === "w" ? "b" : "w")} wins.`;
     else if (game.isStalemate()) statusText = "Draw by stalemate.";
@@ -223,7 +237,13 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
     else if (game.isDrawByFiftyMoves()) statusText = "Draw by the fifty-move rule.";
     else if (game.isDraw()) statusText = "Draw.";
     else if (game.isCheck()) statusText = `${colorName(game.turn())} to move — check.`;
-    onState({ statusText, history: game.history(), isOver });
+    onState({ statusText, history: game.history(), turn: game.turn(), isOver, winner, resultType });
+  }
+
+  function setInputEnabled(enabled) {
+    inputEnabled = Boolean(enabled);
+    canvas.tabIndex = inputEnabled ? 0 : -1;
+    canvas.setAttribute("aria-disabled", String(!inputEnabled));
   }
 
   function clearSelection() {
@@ -246,7 +266,16 @@ export function createChessBoard(mount, promotionMount, onState = () => {}) {
   handleResize();
   publishState();
 
-  return { focus, reset, refresh: publishState };
+  return {
+    focus,
+    reset,
+    refresh: publishState,
+    resize,
+    setInputEnabled,
+    getFen: () => game.fen(),
+    getTurn: () => game.turn(),
+    playMove: applyMove,
+  };
 }
 
 function squareAt(row, column) {

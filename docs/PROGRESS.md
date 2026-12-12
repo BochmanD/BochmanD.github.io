@@ -6,8 +6,7 @@ This is a static pixel-art side-scrolling ocean portfolio game for GitHub Pages.
 The player is a beach/swimming character who moves through the reef, kelp
 forest, twilight, seabed, trench, and island areas. Info spots, treasure,
 project ships, and classic portfolio pages are implemented; the island has a
-chess NPC dialogue card and a local two-player board. A computer opponent
-remains future work.
+chess NPC, a chess.js board, and a local minimax opponent.
 
 ## Current Structure
 
@@ -23,7 +22,8 @@ remains future work.
 - `js/camera.js` - smooth, rounded, clamped camera tracking.
 - `js/classicProjects.js` - data-driven project cards and screenshot lightbox.
 - `js/chessNpc.js` - island NPC dialogue, interaction prompt, and toast.
-- `js/chess/chessHost.js` and `js/chess/chessBoard.js` - chess overlay and board.
+- `js/chess/chessHost.js`, `js/chess/chessBoard.js`, and
+  `js/chess/chessBot.js` - lazy chess overlay, board, and opponent.
 - `js/input.js` - keyboard input with a touch hook left for later.
 - `js/hud.js` - canvas depth, max depth, zone, oxygen, warning, and popup UI.
 - `js/oxygen.js` - oxygen constants, drain/refill, vents, low oxygen, and
@@ -88,7 +88,7 @@ space.
 
 ## Known Issues / Unfinished
 
-- Island scenery, NPC dialogue, and a two-player chess board are implemented; a computer opponent remains future work.
+- Island scenery, NPC dialogue, and the chess bot are implemented.
 - Personal text remains TODO placeholders.
 - No automated test suite or browser E2E setup exists; validate in Live Server
   and at GitHub Pages dimensions.
@@ -166,7 +166,7 @@ space.
 
 ## Next Planned Step
 
-1. Optional island chess opponent, keeping it separate from traversal.
+No additional feature is queued.
 
 
 ## Project Ships and Project Panel - Commit 1
@@ -270,3 +270,20 @@ space.
   `assets/vendor/CHESS_JS_LICENSE.txt`, `js/chess/chessBoard.js`,
   `js/chess/chessHost.js`, `js/chessNpc.js`, `js/main.js`, `js/sprites.js`,
   `js/palette.js`, `css/style.css`, `README.md`, and `docs/PROGRESS.md`.
+
+## Chess Bot, Champion Badge, and Skip
+
+- Added the Easy and Normal chess.js minimax opponent at depth two with
+  alpha-beta pruning, capture-first ordering, material and center evaluation,
+  and a short thinking delay. The host loads the bot only after a chess game
+  starts; game startup does not import it.
+- The human plays White. Bot input is blocked during Black's turn; Skip, Close,
+  Escape, and New game clear pending bot timers. Bot errors leave manual play
+  and Skip available.
+- Made Champion earnable and awards it only for a human checkmate win. The
+  existing badge storage saves the `champion` ID using its guarded storage
+  helper; the NPC reads that badge state and shows `island.congratulationLine`.
+- Added the `congratulationLine` content field and documented it in README.
+- Files changed: `js/chess/chessBot.js`, `js/chess/chessHost.js`,
+  `js/chess/chessBoard.js`, `js/chessNpc.js`, `js/main.js`, `js/badges.js`,
+  `data/content.json`, `css/style.css`, `README.md`, and `docs/PROGRESS.md`.

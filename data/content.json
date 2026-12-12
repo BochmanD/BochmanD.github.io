@@ -27,7 +27,8 @@
     "dialogueLines": [
       "TODO: Add a friendly greeting.",
       "TODO: Add a short chess challenge line."
-    ]
+    ],
+    "congratulationLine": "TODO: Add a congratulation line for winning the chess game."
   },
   "reefLanguages": [
     { "name": "TODO: language", "level": "TODO: level", "blurb": "TODO: short note" },

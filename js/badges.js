@@ -88,10 +88,9 @@ export const BADGES = [
   {
     id: "champion",
     name: "Champion",
-    description: "Not yet earnable.",
-    hint: "Win a chess match on the island.",
-    howEarned: "Not yet earnable.",
-    earnable: false,
+    description: "Checkmated the island chess bot.",
+    hint: "Choose a difficulty and checkmate the bot as White.",
+    howEarned: "Win by checkmate as White.",
   },
 ];
 
