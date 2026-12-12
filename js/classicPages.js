@@ -32,8 +32,8 @@ function renderHome(main, content) {
   const hero = createElement("section", "home-hero");
   const photoFrame = createElement("div", "profile-frame");
   const photo = createElement("img", "profile-photo");
-  photo.src = "assets/profile.png";
-  photo.alt = profile.photoAlt || "TODO: Describe the profile photo.";
+  photo.src = profile.photoSrc || "assets/Kirito.png";
+  photo.alt = profile.photoAlt || "Portrait of Kirito, not the portfolio owner.";
   photo.width = 192;
   photo.height = 192;
   photoFrame.append(photo);

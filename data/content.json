@@ -2,9 +2,9 @@
   "name": "Davud Ganjaliyev",
   "title": "The one Who conquers",
   "profile": {
-    "photoSrc": "assets/Pfp-Kirito.jpg",
+    "photoSrc": "assets/Kirito.png",
     "photoAlt": "This is not me it is Kirito(ofc i am not sharing my photo publicly)",
-    "summary": "It is I, Davud Ganjaliyev, a student at ADA University studying Computer Science. I am a dedicated student who once locked in gets everything he wants."
+    "summary": "(The photo is not me, i will not be sharing my photo publicly)               It is I, Davud Ganjaliyev, a student at ADA University studying Computer Science. I am a dedicated student who once locked in gets everything he wants."
   },
   "about": {
     "background": "I am a student at the ADA University and I am studying Computer Science.",
@@ -12,6 +12,10 @@
     "activities": ["I love participating in chess events and love to code in my free time."]
   },
   "contactEmailParts": ["kiritothehustler", "gmail", "com"],
+  "contact": {
+    "lighthouseIntro": "This lighthouse is where my trip starts. Swim around to find my skills, hobbies and projects, and open the chests for a few ocean facts.",
+    "mailboxMessage": "Got a question, a project idea or a chess challenge? Leave me a note in the mailbox."
+  },
   "interests": ["My interests include coding, chess, and collecting notebooks."],
   "projects": [
     { "id": "project-1", "title": "Project 1", "shortDescription": "In this project we are building gates(and,or,not,xor)", "description": "We are using wires, resistors, transistors, leds, power source, and breadboard to build gates such as AND, OR, NOT, and XOR.", "tags": ["Gates"], "screenshots": [{"src":"../assets/projects/project-1-main.png","alt":"TODO: Project 1 screenshot"},{"src":"../assets/projects/project-1-detail.png","alt":"TODO: Project 1 detail screenshot"}] },

@@ -336,3 +336,17 @@ No additional feature is queued.
 - Files changed: `index.html`, `game.html`, `classic.html`, `about.html`,
   `projects.html`, `js/layout.js`, `js/classicPages.js`,
   `js/classicProjects.js`, `README.md`, and `docs/PROGRESS.md`.
+
+## Profile Photo, Island Contact Copy, and Progress Reset
+
+- Updated the Home page renderer to use `profile.photoSrc`, falling back to
+  `assets/Kirito.png`; the content data already points to that exact image.
+- Added the missing `contact` content object with the requested lighthouse and
+  mailbox copy, matching the keys read by `js/islandSpots.js`.
+- Added an in-page reset confirmation on `game.html`. Confirming removes only
+  the six Ocean Explorer localStorage keys for badges, discovered spots,
+  relaxed mode, checkpoint/depth progress, chests, and visited ships, then
+  reloads to recreate fresh in-memory state at the beach. Storage access is
+  guarded, and the reset controls initialize inside a logged try/catch.
+- Files changed: `data/content.json`, `js/classicPages.js`, `game.html`,
+  `js/progressReset.js`, `css/style.css`, and `docs/PROGRESS.md`.

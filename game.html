@@ -15,8 +15,21 @@
         Your browser does not support canvas.
       </canvas>
     </main>
+    <section class="game-utilities" aria-label="Game settings">
+      <div class="progress-reset-panel" id="progress-reset-panel" role="alertdialog" aria-labelledby="progress-reset-title" aria-describedby="progress-reset-description" hidden>
+        <p id="progress-reset-title">Reset all game progress?</p>
+        <p id="progress-reset-description">This removes saved badges, discoveries, settings, and checkpoint progress from this browser.</p>
+        <p class="progress-reset-error" id="progress-reset-error" role="status" hidden></p>
+        <div class="progress-reset-actions">
+          <button type="button" data-reset-confirm>Reset progress</button>
+          <button type="button" data-reset-cancel>Cancel</button>
+        </div>
+      </div>
+      <button class="progress-reset-trigger" type="button" data-reset-open>Reset progress</button>
+    </section>
     <footer class="site-footer" data-site-footer></footer>
     <script type="module" src="js/layout.js"></script>
+    <script type="module" src="js/progressReset.js"></script>
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

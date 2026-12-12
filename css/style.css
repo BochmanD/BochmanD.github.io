@@ -108,6 +108,59 @@ nav a[aria-current="page"] {
   background: #071d31;
 }
 
+.game-utilities {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem clamp(1rem, 4vw, 2.5rem);
+  background: #102c46;
+}
+
+.progress-reset-trigger,
+.progress-reset-actions button {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #ffffff50;
+  background: #193b55;
+  color: #f4f4e8;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.progress-reset-trigger:hover,
+.progress-reset-trigger:focus-visible,
+.progress-reset-actions button:hover,
+.progress-reset-actions button:focus-visible {
+  border-color: #f4c96b;
+  color: #f4c96b;
+}
+
+.progress-reset-panel {
+  position: absolute;
+  right: clamp(1rem, 4vw, 2.5rem);
+  bottom: calc(100% + 0.35rem);
+  z-index: 3;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 0.75rem;
+  border: 2px solid #f4c96b;
+  background: #102c46;
+  color: #f4f4e8;
+  box-shadow: 4px 4px 0 #071d31;
+}
+
+.progress-reset-panel[hidden],
+.progress-reset-error[hidden] { display: none; }
+.progress-reset-panel p { margin: 0 0 0.5rem; }
+.progress-reset-panel #progress-reset-title { color: #f4c96b; font-weight: 700; }
+.progress-reset-panel #progress-reset-description,
+.progress-reset-error { font-size: 0.8rem; line-height: 1.4; }
+.progress-reset-error { color: #ffd18a; }
+.progress-reset-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
 .info-card-overlay {
   position: absolute;
   z-index: 2;
