@@ -27,7 +27,7 @@ You swim left to right through five zones:
 4. **Twilight zone**: my timeline as glowing jellyfish lanterns.
 5. **Seabed and deep trench**: three sunken ships, one for each project, then an anglerfish whose lure opens this repository.
 
-At the far right is an island with a chess player. You can challenge a bot (Easy or Normal), and a win earns the **Champion** badge. [Optional: add one sentence about why you chose an ocean theme.]
+At the far right is an island with a chess player. You can challenge a bot (Easy or Normal), and a win earns the **Champion** badge. 
 
 Along the way there are info spots, treasure chests with ocean fun facts (common, rare and legendary), and collectible badges. Ship 2 has a block puzzle and Ship 3 has a gear-repair puzzle. Both can be skipped.
 
